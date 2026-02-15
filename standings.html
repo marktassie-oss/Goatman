@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standings — LBA 3v3</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="floating-balls" id="floatingBalls"></div>
+
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🏀</span>
+                <span class="logo-text">LBA <span class="logo-accent">3v3</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="standings.html" class="active">Standings</a></li>
+                <li><a href="scores.html">Scores</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="playoffs.html">Playoffs</a></li>
+                <li><a href="commissioner.html">The Commissioner</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">LEAGUE STANDINGS</h1>
+        <p class="page-subtitle">Updated through Week 7 — Top 3 from each conference make the playoffs</p>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Inferno Conference -->
+            <div class="standings-full" id="inferno">
+                <div class="standings-conf-title inferno-title">🔥 INFERNO CONFERENCE</div>
+                <div class="standings-table-wrap">
+                    <table class="standings-full-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Team</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>Win%</th>
+                                <th>GP</th>
+                                <th>PF</th>
+                                <th>PA</th>
+                                <th>DIFF</th>
+                                <th>Streak</th>
+                            </tr>
+                        </thead>
+                        <tbody id="infernoFullBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Frost Conference -->
+            <div class="standings-full" id="frost">
+                <div class="standings-conf-title frost-title">❄️ FROST CONFERENCE</div>
+                <div class="standings-table-wrap">
+                    <table class="standings-full-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Team</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>Win%</th>
+                                <th>GP</th>
+                                <th>PF</th>
+                                <th>PA</th>
+                                <th>DIFF</th>
+                                <th>Streak</th>
+                            </tr>
+                        </thead>
+                        <tbody id="frostFullBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tiebreaker Rules -->
+            <div class="tiebreaker-section">
+                <h3>⚖️ TIEBREAKER RULES</h3>
+                <p style="text-align:center; color: var(--text-secondary); margin-bottom: 20px;">
+                    As decreed by Commissioner Goat — his word is final.
+                </p>
+                <ol class="tiebreaker-list">
+                    <li>
+                        <span class="tiebreaker-number">1</span>
+                        <span><strong>Overall Record</strong> — Win-loss record determines primary ranking</span>
+                    </li>
+                    <li>
+                        <span class="tiebreaker-number">2</span>
+                        <span><strong>Head-to-Head</strong> — Direct matchup results between tied teams</span>
+                    </li>
+                    <li>
+                        <span class="tiebreaker-number">3</span>
+                        <span><strong>Point Differential</strong> — Total points scored minus total points allowed</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LBA 3v3 Basketball League. All Rights Reserved.</p>
+                <p class="footer-tagline">Founded by Commissioner Goat. Run by Commissioner Goat. Blessed by Commissioner Goat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderFullStandings("infernoFullBody", "inferno");
+            renderFullStandings("frostFullBody", "frost");
+        });
+    </script>
+</body>
+</html>

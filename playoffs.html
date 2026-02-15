@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playoffs — LBA 3v3</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="floating-balls" id="floatingBalls"></div>
+
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🏀</span>
+                <span class="logo-text">LBA <span class="logo-accent">3v3</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="scores.html">Scores</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="playoffs.html" class="active">Playoffs</a></li>
+                <li><a href="commissioner.html">The Commissioner</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">🏆 THE PLAYOFFS</h1>
+        <p class="page-subtitle">Where legends are made and pretenders are exposed</p>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Playoff Picture -->
+            <div class="playoff-bracket" id="playoffBracket">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 3px; text-align: center; margin-bottom: 10px;">CURRENT PLAYOFF PICTURE</h3>
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">Based on current standings — Top 3 from each conference qualify</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                    <!-- Inferno Playoff Teams -->
+                    <div>
+                        <h4 style="font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 2px; text-align: center; margin-bottom: 15px; color: var(--fire);">🔥 INFERNO CONFERENCE</h4>
+                        <div id="infernoPlayoffTeams"></div>
+                    </div>
+
+                    <!-- Frost Playoff Teams -->
+                    <div>
+                        <h4 style="font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 2px; text-align: center; margin-bottom: 15px; color: var(--ice);">❄️ FROST CONFERENCE</h4>
+                        <div id="frostPlayoffTeams"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bracket Preview -->
+            <div class="playoff-bracket" style="margin-top: 30px;">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 3px; text-align: center; margin-bottom: 30px;">PLAYOFF BRACKET PREVIEW</h3>
+
+                <!-- Conference Semis -->
+                <div class="bracket-round">
+                    <div class="bracket-round-title">CONFERENCE SEMIFINALS</div>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">#1 seed gets a first-round bye. #2 vs #3 in each conference.</p>
+                    <div class="bracket-matchups" id="semisMatchups"></div>
+                </div>
+
+                <!-- Conference Finals -->
+                <div class="bracket-round">
+                    <div class="bracket-round-title">CONFERENCE FINALS</div>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">#1 seed vs winner of semifinals</p>
+                    <div class="bracket-matchups" id="finalsMatchups"></div>
+                </div>
+
+                <!-- Championship -->
+                <div class="bracket-round">
+                    <div class="bracket-round-title" style="font-size: 1.8rem; color: var(--accent);">🏆 LBA CHAMPIONSHIP 🏆</div>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">Inferno Champion vs Frost Champion</p>
+                    <div class="bracket-matchups">
+                        <div class="bracket-matchup" style="max-width: 400px; margin: 0 auto; border-color: var(--accent);">
+                            <div class="bracket-team">
+                                <div class="bracket-team-info">
+                                    <span class="bracket-seed">#1</span>
+                                    <span>🔥 Inferno Champion</span>
+                                </div>
+                            </div>
+                            <div class="bracket-vs">VS</div>
+                            <div class="bracket-team">
+                                <div class="bracket-team-info">
+                                    <span class="bracket-seed">#1</span>
+                                    <span>❄️ Frost Champion</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playoff Info -->
+            <div class="playoff-info">
+                <h3>📋 PLAYOFF FORMAT</h3>
+                <p>
+                    The LBA Playoffs are a single-elimination tournament designed by Commissioner Goat himself.
+                    The top 3 teams from each conference qualify. The #1 seed in each conference receives a bye
+                    to the Conference Finals. The #2 and #3 seeds battle it out in the Conference Semifinals.
+                    Conference champions then meet in the LBA Championship Game — the biggest event in middle school
+                    basketball history. All playoff decisions and seedings are final, as decreed by the Commissioner.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LBA 3v3 Basketball League. All Rights Reserved.</p>
+                <p class="footer-tagline">Founded by Commissioner Goat. Run by Commissioner Goat. Blessed by Commissioner Goat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderPlayoffPicture("infernoPlayoffTeams", "inferno");
+            renderPlayoffPicture("frostPlayoffTeams", "frost");
+            renderBracketSemis();
+            renderBracketFinals();
+        });
+
+        function renderPlayoffPicture(containerId, conferenceId) {
+            const container = document.getElementById(containerId);
+            const standings = calculateStandings(conferenceId);
+
+            standings.forEach((team, index) => {
+                const inPlayoffs = index < 3;
+                const div = document.createElement("div");
+                div.style.cssText = `
+                    display: flex; align-items: center; gap: 12px;
+                    padding: 14px 18px; margin-bottom: 8px;
+                    background: ${inPlayoffs ? 'rgba(34, 197, 94, 0.08)' : 'rgba(239, 68, 68, 0.05)'};
+                    border-radius: var(--radius-sm);
+                    border: 1px solid ${inPlayoffs ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.1)'};
+                `;
+
+                div.innerHTML = `
+                    <span style="font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; width: 30px; color: ${inPlayoffs ? 'var(--success)' : 'var(--danger)'};">#${index + 1}</span>
+                    <span style="font-size: 1.5rem;">${team.emoji}</span>
+                    <span style="font-family: var(--font-heading); font-weight: 600; flex: 1;">${team.name}</span>
+                    <span style="font-family: var(--font-heading); color: var(--text-muted);">${team.wins}-${team.losses}</span>
+                    <span style="font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; background: ${inPlayoffs ? 'var(--success)' : 'var(--danger)'}; color: white; font-family: var(--font-heading); font-weight: 600; letter-spacing: 1px;">
+                        ${inPlayoffs ? (index === 0 ? 'BYE' : 'IN') : 'OUT'}
+                    </span>
+                `;
+
+                container.appendChild(div);
+            });
+        }
+
+        function renderBracketSemis() {
+            const container = document.getElementById("semisMatchups");
+            const infernoStandings = calculateStandings("inferno");
+            const frostStandings = calculateStandings("frost");
+
+            const matchups = [
+                { conf: "🔥", seed2: infernoStandings[1], seed3: infernoStandings[2], label: "Inferno Semi" },
+                { conf: "❄️", seed2: frostStandings[1], seed3: frostStandings[2], label: "Frost Semi" }
+            ];
+
+            matchups.forEach(m => {
+                const div = document.createElement("div");
+                div.classList.add("bracket-matchup");
+                div.innerHTML = `
+                    <div style="font-family: var(--font-heading); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">${m.label}</div>
+                    <div class="bracket-team">
+                        <div class="bracket-team-info">
+                            <span class="bracket-seed">#2</span>
+                            <span>${m.seed2.emoji} ${m.seed2.name}</span>
+                        </div>
+                        <span style="font-family: var(--font-heading); color: var(--text-muted);">${m.seed2.wins}-${m.seed2.losses}</span>
+                    </div>
+                    <div class="bracket-vs">VS</div>
+                    <div class="bracket-team">
+                        <div class="bracket-team-info">
+                            <span class="bracket-seed">#3</span>
+                            <span>${m.seed3.emoji} ${m.seed3.name}</span>
+                        </div>
+                        <span style="font-family: var(--font-heading); color: var(--text-muted);">${m.seed3.wins}-${m.seed3.losses}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderBracketFinals() {
+            const container = document.getElementById("finalsMatchups");
+            const infernoStandings = calculateStandings("inferno");
+            const frostStandings = calculateStandings("frost");
+
+            const matchups = [
+                { conf: "🔥 Inferno", seed1: infernoStandings[0] },
+                { conf: "❄️ Frost", seed1: frostStandings[0] }
+            ];
+
+            matchups.forEach(m => {
+                const div = document.createElement("div");
+                div.classList.add("bracket-matchup");
+                div.innerHTML = `
+                    <div style="font-family: var(--font-heading); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">${m.conf} Final</div>
+                    <div class="bracket-team">
+                        <div class="bracket-team-info">
+                            <span class="bracket-seed">#1</span>
+                            <span>${m.seed1.emoji} ${m.seed1.name} (BYE)</span>
+                        </div>
+                        <span style="font-family: var(--font-heading); color: var(--text-muted);">${m.seed1.wins}-${m.seed1.losses}</span>
+                    </div>
+                    <div class="bracket-vs">VS</div>
+                    <div class="bracket-team">
+                        <div class="bracket-team-info">
+                            <span class="bracket-seed">W</span>
+                            <span>Winner of Semifinal</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>

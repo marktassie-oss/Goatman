@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scores — LBA 3v3</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="floating-balls" id="floatingBalls"></div>
+
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🏀</span>
+                <span class="logo-text">LBA <span class="logo-accent">3v3</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="scores.html" class="active">Scores</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="playoffs.html">Playoffs</a></li>
+                <li><a href="commissioner.html">The Commissioner</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">SCORES & RESULTS</h1>
+        <p class="page-subtitle">Every bucket, every game, every week</p>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container" id="scoresContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LBA 3v3 Basketball League. All Rights Reserved.</p>
+                <p class="footer-tagline">Founded by Commissioner Goat. Run by Commissioner Goat. Blessed by Commissioner Goat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("scoresContainer");
+            const games = LEAGUE_DATA.games;
+
+            // Group by week
+            const weeks = {};
+            games.forEach(game => {
+                if (!weeks[game.week]) weeks[game.week] = { date: game.date, games: [] };
+                weeks[game.week].games.push(game);
+            });
+
+            // Render most recent first
+            const weekNums = Object.keys(weeks).sort((a, b) => b - a);
+
+            weekNums.forEach(weekNum => {
+                const week = weeks[weekNum];
+                const section = document.createElement("div");
+                section.classList.add("week-section");
+
+                const isUpcoming = week.games[0].status === "upcoming";
+
+                section.innerHTML = `
+                    <h3 class="week-title">
+                        ${isUpcoming ? '📅' : '🏀'} Week ${weekNum}
+                        <span class="week-date">${week.date}</span>
+                        ${isUpcoming ? '<span style="color: var(--accent); font-size: 0.8rem; margin-left: auto;">UPCOMING</span>' : ''}
+                    </h3>
+                    <div class="games-grid">
+                        ${week.games.map(game => {
+                            const homeTeam = getTeam(game.home);
+                            const awayTeam = getTeam(game.away);
+                            const isFinal = game.status === "final";
+                            const homeWon = isFinal && game.homeScore > game.awayScore;
+                            const awayWon = isFinal && game.awayScore > game.homeScore;
+
+                            return `
+                                <div class="game-card ${game.status}">
+                                    <div class="game-status ${game.status}">
+                                        ${isFinal ? '✓ FINAL' : '⏰ UPCOMING — ' + game.date}
+                                    </div>
+                                    <div class="game-matchup">
+                                        <div class="game-team ${awayWon ? 'winner-team' : ''}">
+                                            <span class="game-team-emoji">${awayTeam.emoji}</span>
+                                            <span class="game-team-name">${awayTeam.shortName}</span>
+                                        </div>
+                                        ${isFinal ? `
+                                            <div class="game-score">
+                                                <span class="${awayWon ? 'winner-team' : ''}">${game.awayScore}</span>
+                                                <span class="score-separator">-</span>
+                                                <span class="${homeWon ? 'winner-team' : ''}">${game.homeScore}</span>
+                                            </div>
+                                        ` : `
+                                            <div class="game-vs">VS</div>
+                                        `}
+                                        <div class="game-team ${homeWon ? 'winner-team' : ''}">
+                                            <span class="game-team-emoji">${homeTeam.emoji}</span>
+                                            <span class="game-team-name">${homeTeam.shortName}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+
+                container.appendChild(section);
+            });
+        });
+    </script>
+</body>
+</html>

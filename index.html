@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LBA 3v3 Basketball League</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating basketballs background -->
+    <div class="floating-balls" id="floatingBalls"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🏀</span>
+                <span class="logo-text">LBA <span class="logo-accent">3v3</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="scores.html">Scores</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="playoffs.html">Playoffs</a></li>
+                <li><a href="commissioner.html">The Commissioner</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-bounce-in">OFFICIAL LEAGUE</div>
+            <h1 class="hero-title animate-slide-up">
+                <span class="hero-line-1">LBA</span>
+                <span class="hero-line-2">3 <span class="vs-text">v</span> 3</span>
+                <span class="hero-line-3">BASKETBALL LEAGUE</span>
+            </h1>
+            <p class="hero-subtitle animate-fade-in">8 Teams. 2 Conferences. 1 Champion.</p>
+            <p class="hero-tagline animate-fade-in-delay">Where Legends Are Born on the Blacktop</p>
+            <div class="hero-cta animate-fade-in-delay-2">
+                <a href="standings.html" class="btn btn-primary pulse-glow">View Standings</a>
+                <a href="teams.html" class="btn btn-secondary">Meet the Teams</a>
+            </div>
+            <div class="hero-scroll-indicator animate-bounce">
+                <span>↓</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-label">🔥 BREAKING</div>
+        <div class="ticker-content">
+            <div class="ticker-scroll">
+                <span>Welcome to the LBA 3v3 League — Commissioner Goat's vision brought to life!</span>
+                <span>•</span>
+                <span>8 teams ready to battle for supremacy</span>
+                <span>•</span>
+                <span>Top 3 from each conference advance to the playoffs</span>
+                <span>•</span>
+                <span>Who will be crowned champion?</span>
+                <span>•</span>
+                <span>Commissioner Goat says: "Let them play!"</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conference Overview -->
+    <section class="section conferences-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decoration">★</span>
+                THE CONFERENCES
+                <span class="title-decoration">★</span>
+            </h2>
+            <p class="section-subtitle">Two conferences. Eight squads. Only the elite survive.</p>
+
+            <div class="conferences-grid">
+                <!-- Inferno Conference -->
+                <div class="conference-card conference-inferno">
+                    <div class="conference-flame-bg"></div>
+                    <h3 class="conference-name">🔥 INFERNO CONFERENCE</h3>
+                    <p class="conference-desc">Where the heat never stops</p>
+                    <div class="conference-teams">
+                        <a href="teams/shadow-vipers.html" class="team-preview">
+                            <span class="team-emoji">🐍</span>
+                            <span class="team-name-small">Shadow Vipers</span>
+                        </a>
+                        <a href="teams/thunder-yetis.html" class="team-preview">
+                            <span class="team-emoji">⛰️</span>
+                            <span class="team-name-small">Thunder Yetis</span>
+                        </a>
+                        <a href="teams/neon-phantoms.html" class="team-preview">
+                            <span class="team-emoji">👻</span>
+                            <span class="team-name-small">Neon Phantoms</span>
+                        </a>
+                        <a href="teams/blaze-raptors.html" class="team-preview">
+                            <span class="team-emoji">🦖</span>
+                            <span class="team-name-small">Blaze Raptors</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Frost Conference -->
+                <div class="conference-card conference-frost">
+                    <div class="conference-ice-bg"></div>
+                    <h3 class="conference-name">❄️ FROST CONFERENCE</h3>
+                    <p class="conference-desc">Cold-blooded competitors</p>
+                    <div class="conference-teams">
+                        <a href="teams/volt-krakens.html" class="team-preview">
+                            <span class="team-emoji">🐙</span>
+                            <span class="team-name-small">Volt Krakens</span>
+                        </a>
+                        <a href="teams/iron-wolves.html" class="team-preview">
+                            <span class="team-emoji">🐺</span>
+                            <span class="team-name-small">Iron Wolves</span>
+                        </a>
+                        <a href="teams/cosmic-dragons.html" class="team-preview">
+                            <span class="team-emoji">🐉</span>
+                            <span class="team-name-small">Cosmic Dragons</span>
+                        </a>
+                        <a href="teams/storm-titans.html" class="team-preview">
+                            <span class="team-emoji">⚡</span>
+                            <span class="team-name-small">Storm Titans</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Standings -->
+    <section class="section standings-preview-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-decoration">🏆</span>
+                LEAGUE STANDINGS
+                <span class="title-decoration">🏆</span>
+            </h2>
+            <div class="standings-preview-grid">
+                <div class="standings-mini" id="infernoStandings">
+                    <h3 class="standings-mini-title inferno-title">🔥 Inferno Conference</h3>
+                    <table class="standings-mini-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Team</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>PD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="infernoStandingsBody"></tbody>
+                    </table>
+                </div>
+                <div class="standings-mini" id="frostStandings">
+                    <h3 class="standings-mini-title frost-title">❄️ Frost Conference</h3>
+                    <table class="standings-mini-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Team</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>PD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="frostStandingsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="standings.html" class="btn btn-primary">Full Standings & Tiebreakers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commissioner Spotlight -->
+    <section class="section commissioner-spotlight">
+        <div class="container">
+            <div class="spotlight-content">
+                <div class="spotlight-icon">🐐</div>
+                <h2 class="spotlight-title">A Word From Commissioner Goat</h2>
+                <blockquote class="spotlight-quote">
+                    "This league was built on one principle: let the ballers ball. Every crossover, every bucket, every block — that's what this is about. I created this league for you. Now go out there and make history."
+                </blockquote>
+                <p class="spotlight-attribution">— Commissioner Goat, Founder & Supreme Leader of the LBA</p>
+                <a href="commissioner.html" class="btn btn-gold">Learn More About The GOAT</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo">🏀 LBA 3v3</span>
+                    <p>The Official League of Legends-in-Training</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="standings.html">Standings</a>
+                    <a href="scores.html">Scores</a>
+                    <a href="teams.html">Teams</a>
+                    <a href="playoffs.html">Playoffs</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Conferences</h4>
+                    <a href="standings.html#inferno">Inferno Conference</a>
+                    <a href="standings.html#frost">Frost Conference</a>
+                </div>
+                <div class="footer-commissioner">
+                    <h4>The Boss</h4>
+                    <p>🐐 Commissioner Goat</p>
+                    <p class="footer-small">All decisions are final. No exceptions.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 LBA 3v3 Basketball League. All Rights Reserved.</p>
+                <p class="footer-tagline">Founded by Commissioner Goat. Run by Commissioner Goat. Blessed by Commissioner Goat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

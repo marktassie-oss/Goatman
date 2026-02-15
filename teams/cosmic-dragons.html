@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team — LBA 3v3</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-team-id="cosmic-dragons">
+    <div class="floating-balls" id="floatingBalls"></div>
+
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <span class="logo-icon">🏀</span>
+                <span class="logo-text">LBA <span class="logo-accent">3v3</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../standings.html">Standings</a></li>
+                <li><a href="../scores.html">Scores</a></li>
+                <li><a href="../teams.html">Teams</a></li>
+                <li><a href="../playoffs.html">Playoffs</a></li>
+                <li><a href="../commissioner.html">The Commissioner</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="team-hero" id="teamHero">
+        <span class="team-hero-emoji" id="teamEmoji"></span>
+        <h1 class="team-hero-name" id="teamName"></h1>
+        <p class="team-hero-conf" id="teamConf"></p>
+        <p class="team-hero-motto" id="teamMotto"></p>
+        <div class="team-hero-record">
+            <div class="team-stat">
+                <span class="team-stat-value" id="statWins"></span>
+                <span class="team-stat-label">Wins</span>
+            </div>
+            <div class="team-stat">
+                <span class="team-stat-value" id="statLosses"></span>
+                <span class="team-stat-label">Losses</span>
+            </div>
+            <div class="team-stat">
+                <span class="team-stat-value" id="statPD"></span>
+                <span class="team-stat-label">Point Diff</span>
+            </div>
+            <div class="team-stat">
+                <span class="team-stat-value" id="statStreak"></span>
+                <span class="team-stat-label">Streak</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="team-tabs">
+                <button class="team-tab active" data-tab="tab-about">About</button>
+                <button class="team-tab" data-tab="tab-roster">Roster</button>
+                <button class="team-tab" data-tab="tab-schedule">Schedule</button>
+            </div>
+
+            <!-- About Tab -->
+            <div class="team-tab-content active" id="tab-about">
+                <div class="team-story-section">
+                    <h3>📖 Origin Story</h3>
+                    <p id="teamOrigin"></p>
+                </div>
+                <div class="team-story-section">
+                    <h3>💪 Team Culture</h3>
+                    <p id="teamCulture"></p>
+                </div>
+            </div>
+
+            <!-- Roster Tab -->
+            <div class="team-tab-content" id="tab-roster">
+                <div class="roster-grid" id="rosterGrid"></div>
+            </div>
+
+            <!-- Schedule Tab -->
+            <div class="team-tab-content" id="tab-schedule">
+                <div class="schedule-table-wrap">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Week</th>
+                                <th>Date</th>
+                                <th>Opponent</th>
+                                <th>Location</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="commissioner-spotlight" style="margin-top: 40px;">
+        <div class="container">
+            <div class="spotlight-content">
+                <div class="spotlight-icon">🐐</div>
+                <p class="spotlight-attribution">This team exists because of Commissioner Goat's vision.<br>All glory to the GOAT.</p>
+                <a href="../commissioner.html" class="btn btn-gold">Honor The Commissioner</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LBA 3v3 Basketball League. All Rights Reserved.</p>
+                <p class="footer-tagline">Founded by Commissioner Goat. Run by Commissioner Goat. Blessed by Commissioner Goat.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/team-page.js"></script>
+</body>
+</html>
